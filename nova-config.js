@@ -1,3 +1,2 @@
-// Public API origin. Set this only after deploying NOVA's HTTPS backend.
-// Example: window.NOVA_API_BASE = "https://api.your-domain.example";
-window.NOVA_API_BASE = "";
+// Public read-only catalogue API. No private keys are stored in this file.
+window.NOVA_API_BASE = "https://jjymmdnqawzgxihawpnh.supabase.co/functions/v1/public-catalog";
