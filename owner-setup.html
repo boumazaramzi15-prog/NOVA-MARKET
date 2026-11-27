@@ -55,7 +55,14 @@
         options: { shouldCreateUser: false, emailRedirectTo: REDIRECT_URL }
       });
       if (error) {
-        show('لم يُرسل الرابط: ' + error.message + '\nتحقق من إضافة رابط الصفحة إلى قائمة Redirect URLs في إعدادات Auth.', 'err');
+        const message = error.message || 'تعذّر إرسال رسالة الدخول.';
+        if (/rate limit|over_email_send_rate_limit|email rate limit exceeded/i.test(message)) {
+          show('توقّف إرسال رابط الدخول مؤقتاً لأن حد البريد في المنصة قد نُفد. الخدمة الافتراضية تسمح برسالتين فقط في الساعة للمشروع كله. لا تكرر الضغط ولا تنشئ حساباً جديداً. الحل الدائم هو ربط خدمة بريد خارجية مخصصة من إعدادات المنصة، ثم إرسال رابط واحد بعد تفعيلها.', 'err');
+          sendButton.disabled = true;
+          sendButton.textContent = 'إرسال البريد متوقف مؤقتاً';
+        } else {
+          show('لم يُرسل الرابط: ' + message + '\nإذا كان الخطأ متعلقاً بعنوان الرجوع، يجب إضافة رابط صفحة المالك إلى عناوين الرجوع المسموح بها في إعدادات تسجيل الدخول.', 'err');
+        }
       } else {
         show('تم طلب رابط دخول مؤقت إلى ' + OWNER_EMAIL + '. افتح أحدث رسالة واضغط الرابط من هذا الجهاز.');
       }
