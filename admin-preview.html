@@ -37,13 +37,19 @@
 <section class="admin-panel"><h2>Overview</h2><div id="overview" class="admin-status">Connect to load data.</div></section>
 <section class="admin-panel">
 <h2>Product Manager · Create draft</h2>
-<p class="admin-status">Products are saved as drafts only. No product is published automatically.</p>
+<p class="admin-status">Products are saved as drafts only. The original store link and purchase cost are private and shown only in this owner dashboard. Use image links only when commercial display is permitted.</p>
 <form id="draftForm" class="admin-form">
 <label>Product slug<input name="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="sample-product"></label>
 <label>Category code<input name="category_code" required placeholder="technology"></label>
 <label>Source language<select name="source_language"><option value="en">English</option><option value="ar">Arabic</option></select></label>
 <label>Public price (optional)<input name="public_price" type="number" min="0" step="0.01"></label>
 <label>Currency (optional)<input name="public_currency" maxlength="3" placeholder="USD"></label>
+<label class="wide">Image URL (authorized product image)<input name="image_url" type="url" placeholder="https://..."></label>
+<label>Original store name<input name="store_name" required maxlength="120" placeholder="Store name"></label>
+<label>Original product URL (private)<input name="source_url" type="url" required placeholder="https://..."></label>
+<label>Purchase cost<input name="cost_amount" type="number" min="0" step="0.01" required></label>
+<label>Purchase currency<input name="cost_currency" maxlength="3" value="USD" required></label>
+<label class="wide">Supplier SKU / product ID (optional)<input name="supplier_sku" maxlength="120"></label>
 <label class="wide">Product title<input name="title" required minlength="3" maxlength="180"></label>
 <label class="wide">Verified product description<textarea name="description" required minlength="10" maxlength="10000"></textarea></label>
 <div class="wide"><button class="admin-action" type="submit">Save product draft</button> <span id="draftMessage" class="admin-status"></span></div>
