@@ -78,6 +78,7 @@ async function load() {
       <div class="admin-row">
         <strong>${esc(item.source_title)}</strong> · ${esc(item.status)}
         <br><small>${esc(item.slug)} · ${esc(item.compliance_status)}</small>
+        <p class="admin-status">منطقة العرض: ${(item.sales_regions || []).filter(r => r.enabled).map(r => esc(r.code)).join('، ') || 'غير محددة'}</p>
         ${(item.internal_sources || []).map(source =>
           '<p class="admin-status">مصدر داخلي: ' + esc(source.store_name) + ' · تكلفة الشراء: ' + esc(source.cost_amount) + ' ' + esc(source.cost_currency) + ' · SKU: ' + esc(source.sku || '—') + '<br><a href="' + esc(source.source_url) + '" target="_blank" rel="noopener noreferrer">فتح رابط المنتج الأصلي (خاص بالإدارة)</a></p>'
         ).join('')}
