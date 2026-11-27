@@ -8,3 +8,5 @@
 .nova-watermark-wrap{position:relative;display:block;overflow:hidden;line-height:0}
 .nova-watermark-wrap>img,.nova-watermark-wrap>video{display:block;width:100%;height:100%;object-fit:cover}
 .nova-price-badge{position:absolute;left:7px;bottom:7px;z-index:2;padding:5px 7px;border-radius:3px;background:rgba(255,255,255,.92);color:#111a2b;font:700 10px/1.1 Arial,sans-serif;white-space:nowrap;pointer-events:none}
+
+.product-category{margin:0 0 42px;scroll-margin-top:105px}.category-heading{display:flex;align-items:center;gap:12px;margin:4px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}.category-heading>span{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#efedff;color:var(--violet);font-size:21px}.category-heading h2{font-size:23px;margin:0}.category-heading small{margin-inline-start:auto;color:var(--muted);font-size:12px}.product-placeholder{height:170px;display:grid;place-items:center;background:var(--soft);color:var(--muted);font-size:12px}.product-category .product-grid{margin-bottom:10px}
