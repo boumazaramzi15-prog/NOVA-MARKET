@@ -55,8 +55,18 @@ async function loadCJStatus() {
     const supplier = result.supplier || {};
     const state = result.apiKeyConfigured ? 'مفتاح CJ محفوظ في الخادم' : 'بانتظار إضافة CJ_API_KEY إلى أسرار Supabase';
     $('cjStatus').textContent = (supplier.display_name || 'CJdropshipping') + ' · ' + (supplier.integration_status || 'not_connected') + ' · ' + state;
+    const catalog = await apiCall('catalog_status');
+    $('catalogAutomationStatus').innerHTML = (catalog.sources || []).map(source =>
+      '<div><strong>' + esc(source.display_name) + '</strong> · إذن الاستخدام: ' + esc(source.permission_status) +
+      ' · المصدر: ' + (source.enabled ? 'مفعّل' : 'متوقف') +
+      ' · الصور: ' + (source.may_display_images ? 'مسموح' : 'غير مصرح') +
+      ' · الأوصاف: ' + (source.may_display_descriptions ? 'مسموح' : 'غير مصرح') + '</div>'
+    ).join('') + '<p class="admin-status">مهام البحث الآلي المسجلة: ' + (catalog.automation_jobs || []).length +
+      ' · المهام المفعّلة: ' + (catalog.automation_jobs || []).filter(job => job.is_enabled).length +
+      '. لن يُنشر تلقائياً إلا من مصدر تسمح شروطه باستخدام بياناته تجارياً.</p>';
   } catch (error) {
     $('cjStatus').textContent = 'تعذر قراءة حالة CJ: ' + error.message;
+    if ($('catalogAutomationStatus')) $('catalogAutomationStatus').textContent = 'تعذر قراءة صلاحيات مصادر المنتجات: ' + error.message;
   }
 }
 
