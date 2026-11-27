@@ -135,6 +135,36 @@ $('approvals').addEventListener('click', async event => {
   }
 });
 
+
+$('previewSource').addEventListener('click', async () => {
+  const sourceUrl = $('sourceImportUrl').value.trim();
+  if (!sourceUrl) { status($('sourceImportStatus'), 'أدخل رابط المنتج أولاً.'); return; }
+  const button = $('previewSource'); button.disabled = true;
+  status($('sourceImportStatus'), 'جارٍ قراءة صفحة المنتج…', true);
+  $('sourceImportPreview').textContent = '';
+  try {
+    const result = await apiCall('preview_source', { source_url: sourceUrl });
+    const p = result.preview || {};
+    $('sourceImportPreview').innerHTML = '<div class="admin-row"><strong>' + esc(p.title || 'لم يُعثر على العنوان') + '</strong><p>' + esc(p.description || 'لم يُعثر على وصف تلقائي.') + '</p>' +
+      (p.image_url ? '<p><a href="' + esc(p.image_url) + '" target="_blank" rel="noopener noreferrer">عرض الصورة المستخرجة</a></p>' : '') +
+      '<p class="admin-status">' + esc(p.note || '') + '</p><button class="admin-action" id="useSourcePreview" type="button">نقل البيانات إلى نموذج المسودة</button></div>';
+    $('useSourcePreview').addEventListener('click', () => {
+      const form = $('draftForm');
+      form.elements.source_url.value = p.source_url || sourceUrl;
+      form.elements.store_name.value = p.store_name || '';
+      if (p.title) form.elements.title.value = p.title;
+      if (p.description) form.elements.description.value = p.description;
+      if (p.image_url) form.elements.image_url.value = p.image_url;
+      const slug = (p.title || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100);
+      if (slug) form.elements.slug.value = slug;
+      status($('sourceImportStatus'), 'نُقلت البيانات إلى النموذج. أكمل التكلفة والتصنيف والسعر بعد التحقق.', true);
+      form.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+    status($('sourceImportStatus'), 'تمت المعاينة فقط؛ لم يتم حفظ أي منتج.', true);
+  } catch (error) { status($('sourceImportStatus'), 'تعذر استخراج البيانات: ' + error.message); }
+  finally { button.disabled = false; }
+});
+
 $('draftForm').addEventListener('submit', async event => {
   event.preventDefault();
   const submit = event.currentTarget.querySelector('button[type="submit"]');
