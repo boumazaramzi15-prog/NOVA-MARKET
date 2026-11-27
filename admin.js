@@ -99,7 +99,8 @@ async function load() {
     '<div class="admin-row"><strong>' + esc(item.display_name) +
     '</strong> · ' + esc(item.integration_status) + '</div>'
   ).join('');
-  status($('connection'), 'Authenticated with the current Supabase session.', true);\n  await loadCJStatus();
+  status($('connection'), 'Authenticated with the current Supabase session.', true);
+  await loadCJStatus();
 }
 
 $('connect').addEventListener('click', async () => {
