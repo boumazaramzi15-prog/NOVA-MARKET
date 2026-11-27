@@ -89,6 +89,9 @@ async function load() {
         <strong>${esc(item.source_title)}</strong> · ${esc(item.status)}
         <br><small>${esc(item.slug)} · ${esc(item.compliance_status)}</small>
         <p class="admin-status">منطقة العرض: ${(item.sales_regions || []).filter(r => r.enabled).map(r => esc(r.code)).join('، ') || 'غير محددة'}</p>
+        <div class="admin-gallery">${(item.product_media || []).filter(m => m.media_type === 'image').sort((a,b) => a.display_order-b.display_order).map(m => '<a href="' + esc(m.media_url) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(m.media_url) + '" alt="' + esc(m.alt_text || item.source_title) + '" loading="lazy" style="width:76px;height:76px;object-fit:contain;border:1px solid #ddd;border-radius:8px;margin:4px"></a><small>' + esc(m.usage_permission) + '</small>').join('')}</div>
+        <p class="admin-status">المواصفات: ${(item.product_attributes || []).map(a => esc(a.attribute_name) + ': ' + esc(a.attribute_value)).join(' · ') || 'لم تُستورد بعد'}</p>
+        <p class="admin-status">الخيارات: ${(item.product_variants || []).map(v => esc(v.variant_name) + ' ' + esc(JSON.stringify(v.options || {}))).join(' · ') || 'لم تُستورد بعد'}</p>
         ${(item.internal_sources || []).map(source =>
           '<p class="admin-status">مصدر داخلي: ' + esc(source.store_name) + ' · تكلفة الشراء: ' + esc(source.cost_amount) + ' ' + esc(source.cost_currency) + ' · SKU: ' + esc(source.sku || '—') + '<br><a href="' + esc(source.source_url) + '" target="_blank" rel="noopener noreferrer">فتح رابط المنتج الأصلي (خاص بالإدارة)</a></p>'
         ).join('')}
