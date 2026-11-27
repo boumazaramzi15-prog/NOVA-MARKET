@@ -36,6 +36,16 @@
 <p><button class="admin-action" id="connect" type="button">Connect and load dashboard</button> <span id="connection" class="admin-status">Checking session…</span></p>
 </section>
 <section class="admin-panel"><h2>Overview</h2><div id="overview" class="admin-status">Connect to load data.</div></section>
+
+<section class="admin-panel" id="sourceImporter">
+<h2>استيراد معاينة من رابط متجر</h2>
+<p class="admin-status">ضع رابط صفحة المنتج. سنحاول قراءة العنوان والوصف والصورة المتاحة فقط. لا يتم حفظ المنتج تلقائياً، ويجب التأكد من حق استخدام الصور والوصف.</p>
+<div class="admin-form">
+<label class="wide">رابط المنتج الأصلي<input id="sourceImportUrl" type="url" inputmode="url" placeholder="https://www.example.com/product/..." autocomplete="url"></label>
+<div class="wide"><button class="admin-action" id="previewSource" type="button">قراءة بيانات المنتج</button> <span id="sourceImportStatus" class="admin-status"></span></div>
+</div>
+<div id="sourceImportPreview" class="admin-status"></div>
+</section>
 <section class="admin-panel">
 <h2>Product Manager · Create draft</h2>
 <p class="admin-status">Products are saved as drafts only. The original store link and purchase cost are private and shown only in this owner dashboard. Use image links only when commercial display is permitted.</p>
